@@ -4,6 +4,7 @@ import type { Project } from '../types/project'
 import { getProjectById, getProjectReadme } from '../services/catalogueService'
 import { LoadingState } from '../components/LoadingState'
 import { ErrorState } from '../components/ErrorState'
+import { ProjectIssueLink } from '../components/ProjectIssueLink'
 import './ProjectDetailsPage.css'
 
 function formatNumber(n: number): string {
@@ -47,7 +48,7 @@ export function ProjectDetailsPage() {
             <p className="details-owner">by {project.owner}</p>
           </div>
           <div className="details-actions">
-            <a href={project.githubUrl} target="_blank" rel="noreferrer" className="btn-outline">
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
               View on GitHub ↗
             </a>
             {project.homepage && (
@@ -76,12 +77,7 @@ export function ProjectDetailsPage() {
             <span className="stat-value">⑂ {formatNumber(project.forks)}</span>
             <span className="stat-label">Forks</span>
           </div>
-          {project.openIssues !== undefined && (
-            <div className="stat">
-              <span className="stat-value">{formatNumber(project.openIssues)}</span>
-              <span className="stat-label">Open Issues</span>
-            </div>
-          )}
+          <ProjectIssueLink githubUrl={project.githubUrl} openIssues={project.openIssues} />
           <div className="stat">
             <span className="stat-value">{project.lastUpdated}</span>
             <span className="stat-label">Last Updated</span>

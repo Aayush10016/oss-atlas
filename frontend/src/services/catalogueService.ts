@@ -12,6 +12,7 @@ interface RawProject {
   license?: string
   stars?: number
   forks?: number
+  openIssues?: number
   topics?: string[] | null
   tags?: string[] | null
   lastUpdated?: string
@@ -37,6 +38,7 @@ function toProject(p: RawProject): Project {
     license: (p.license as Project['license']) ?? 'Other',
     stars: p.stars ?? 0,
     forks: p.forks ?? 0,
+    openIssues: p.openIssues,
     topics: p.topics ?? p.tags ?? [],
     lastUpdated: p.lastUpdated ?? p.updatedAt ?? '',
     category: p.category as Project['category'] | undefined,
