@@ -1,51 +1,46 @@
 import { useNavigate } from 'react-router-dom'
-import type { Project } from '../types/project'
+import { useCompare } from '../context/CompareContext'
 import './CompareBar.css'
 
-export const COMPARE_SESSION_KEY = 'oss-atlas-compare'
-
-interface Props {
-  projects: Project[]
-  onRemove: (id: string) => void
-  onClear: () => void
-}
-
-export function CompareBar({ projects, onRemove, onClear }: Props) {
+export function CompareBar() {
+  const { selected, remove, clear } = useCompare()
   const navigate = useNavigate()
-  if (projects.length === 0) return null
 
-  function handleCompare() {
-    sessionStorage.setItem(COMPARE_SESSION_KEY, JSON.stringify(projects))
-    navigate('/compare')
-  }
+  if (selected.length === 0) return null
 
   return (
     <div className="compare-bar">
-      <span className="compare-bar-label">COMPARE</span>
-      <div className="compare-bar-chips">
-        {projects.map(p => (
-          <span key={p.id} className="compare-bar-chip">
-            {p.name}
-            <button
-              className="compare-bar-remove"
-              onClick={() => onRemove(p.id)}
-              aria-label={`Remove ${p.name}`}
-            >×</button>
-          </span>
-        ))}
-        {projects.length < 3 && (
-          <span className="compare-bar-hint">Add project to compare</span>
-        )}
-      </div>
-      <div className="compare-bar-actions">
-        <button className="compare-bar-clear" onClick={onClear}>Clear</button>
-        <button
-          className="compare-bar-btn"
-          onClick={handleCompare}
-          disabled={projects.length < 2}
-        >
-          Compare {projects.length}
-        </button>
+      <div className="compare-bar-inner">
+        <span className="compare-bar-label">Compare</span>
+        <div className="compare-bar-chips">
+          {selected.map(p => (
+            <div key={p.id} className="compare-chip">
+              <span className="compare-chip-name">{p.name}</span>
+              <button
+                className="compare-chip-remove"
+                onClick={() => remove(p.id)}
+                aria-label={`Remove ${p.name}`}
+              >
+                ×
+              </button>
+            </div>
+          ))}
+          {Array.from({ length: 3 - selected.length }).map((_, i) => (
+            <div key={`empty-${i}`} className="compare-chip compare-chip-empty">
+              <span>Add project</span>
+            </div>
+          ))}
+        </div>
+        <div className="compare-bar-actions">
+          <button className="compare-clear-btn" onClick={clear}>Clear</button>
+          <button
+            className="compare-go-btn"
+            disabled={selected.length < 2}
+            onClick={() => navigate('/compare')}
+          >
+            Compare {selected.length}
+          </button>
+        </div>
       </div>
     </div>
   )

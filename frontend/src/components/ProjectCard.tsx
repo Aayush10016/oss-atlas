@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Project } from '../types/project'
+import { useCompare } from '../context/CompareContext'
 import './ProjectCard.css'
 
 function fmt(n: number): string {
@@ -7,16 +8,27 @@ function fmt(n: number): string {
   return String(n)
 }
 
+function healthClass(label?: string): string {
+  switch (label) {
+    case 'Healthy':      return 'health-healthy'
+    case 'Active':       return 'health-active'
+    case 'Moderate':     return 'health-moderate'
+    case 'Low Activity': return 'health-low'
+    case 'Inactive':     return 'health-inactive'
+    default:             return ''
+  }
+}
+
 interface Props {
   project: Project
   badge?: 'indexed' | 'discovered'
-  compareSelected?: boolean
-  onToggleCompare?: (project: Project) => void
   bookmarked?: boolean
   onToggleBookmark?: (project: Project) => void
 }
 
-export function ProjectCard({ project, badge, compareSelected, onToggleCompare, bookmarked, onToggleBookmark }: Props) {
+export function ProjectCard({ project, badge, bookmarked, onToggleBookmark }: Props) {
+  const { isSelected, toggle, atMax } = useCompare()
+  const selected = isSelected(project.id)
   const isExternal = String(project.id).startsWith('http')
 
   const inner = (
@@ -37,11 +49,18 @@ export function ProjectCard({ project, badge, compareSelected, onToggleCompare, 
               </svg>
             </button>
           )}
-          {badge && (
-            <span className={`card-badge badge-${badge}`}>
-              {badge === 'indexed' ? 'Indexed' : 'Discovered'}
-            </span>
-          )}
+          <div className="card-badges">
+            {project.healthLabel && (
+              <span className={`card-badge health-badge ${healthClass(project.healthLabel)}`}>
+                {project.healthLabel}
+              </span>
+            )}
+            {badge && (
+              <span className={`card-badge badge-${badge}`}>
+                {badge === 'indexed' ? 'Indexed' : 'Discovered'}
+              </span>
+            )}
+          </div>
         </div>
       </div>
       <p className="card-desc">{project.description}</p>
@@ -87,30 +106,43 @@ export function ProjectCard({ project, badge, compareSelected, onToggleCompare, 
             {fmt(project.openIssues)}
           </span>
         )}
-        {onToggleCompare && (
-          <button
-            className={`card-compare-btn${compareSelected ? ' card-compare-btn--on' : ''}`}
-            onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleCompare(project) }}
-            title={compareSelected ? 'Remove from comparison' : 'Add to comparison'}
-          >
-            {compareSelected ? '✓ Comparing' : '+ Compare'}
-          </button>
-        )}
       </div>
     </>
   )
 
   if (isExternal) {
     return (
-      <a href={project.githubUrl} target="_blank" rel="noreferrer" className="project-card">
-        {inner}
-      </a>
+      <div className="project-card-wrapper">
+        <a href={project.githubUrl} target="_blank" rel="noreferrer" className="project-card">
+          {inner}
+        </a>
+        <button
+          className={`compare-toggle ${selected ? 'compare-toggle-active' : ''}`}
+          disabled={!selected && atMax}
+          onClick={e => { e.preventDefault(); toggle(project) }}
+          aria-label={selected ? `Remove ${project.name} from comparison` : `Add ${project.name} to comparison`}
+          title={!selected && atMax ? 'Maximum 3 projects' : selected ? 'Remove from compare' : 'Add to compare'}
+        >
+          {selected ? '✓' : '+'}
+        </button>
+      </div>
     )
   }
 
   return (
-    <Link to={`/projects/${project.id}`} className="project-card">
-      {inner}
-    </Link>
+    <div className="project-card-wrapper">
+      <Link to={`/projects/${project.id}`} className="project-card">
+        {inner}
+      </Link>
+      <button
+        className={`compare-toggle ${selected ? 'compare-toggle-active' : ''}`}
+        disabled={!selected && atMax}
+        onClick={e => { e.preventDefault(); toggle(project) }}
+        aria-label={selected ? `Remove ${project.name} from comparison` : `Add ${project.name} to comparison`}
+        title={!selected && atMax ? 'Maximum 3 projects' : selected ? 'Remove from compare' : 'Add to compare'}
+      >
+        {selected ? '✓' : '+'}
+      </button>
+    </div>
   )
 }

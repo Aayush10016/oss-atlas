@@ -8,6 +8,7 @@ import { ProjectDetailsPage } from './pages/ProjectDetailsPage'
 import { DiscoveryPage } from './pages/DiscoveryPage'
 import { BookmarksPage } from './pages/BookmarksPage'
 import { ComparePage } from './pages/ComparePage'
+import { CompareProvider } from './context/CompareContext'
 import './index.css'
 
 const router = createBrowserRouter([
@@ -27,6 +28,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <CompareProvider>
+      <RouterProvider router={router} />
+    </CompareProvider>
   </StrictMode>,
 )
