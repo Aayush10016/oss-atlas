@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OSS Atlas — an open-source software discovery platform. Faculty presentation 2026.">
+  <title>OSS Atlas | Faculty Presentation</title>
+  <style>
+    :root{--navy:#111b39;--ink:#172141;--paper:#f6f3ef;--blue:#345df5;--coral:#ff967f;--muted:#5b6275;--line:#d1d2dc;--body:'Trebuchet MS',Verdana,Arial,sans-serif;--display:Georgia,'Times New Roman',serif}
+    *{box-sizing:border-box}body{margin:0;background:#080d1d;color:var(--paper);font-family:var(--body)}button,select{font:inherit}button,a,select{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:inherit;text-underline-offset:5px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--coral);outline-offset:5px}button:disabled{opacity:.3;cursor:default}[hidden]{display:none!important}
+    .player-top,.player-bottom{display:none}.js body{height:100dvh;overflow:hidden;display:flex;flex-direction:column}.js .player-top{display:flex;height:62px;flex-shrink:0;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #283049;font-size:12px;gap:20px;color:#aab4cd}.player-name{font-size:14px;font-weight:bold;letter-spacing:.5px;color:#f6f3ef}.player-actions{display:flex;align-items:center;gap:8px}.chrome-button{border:1px solid #3b4460;background:transparent;color:#d5dcef;padding:8px 13px;border-radius:5px;font-size:12px;text-decoration:none}.chrome-button:hover{background:#242d49}.viewport{width:1600px;margin:0 auto}.js .viewport{flex:1;min-height:0;position:relative;overflow:hidden;width:100%;margin:0}.js .stage{width:1600px;height:900px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;box-shadow:0 18px 90px #0007}.slide{width:1600px;height:900px;position:relative;overflow:hidden;padding:62px 84px 74px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;border-bottom:1px solid var(--line)}.js .slide{display:none;border:0}.js .slide.is-active{display:flex}.slide.dark{background:var(--navy);color:var(--paper)}.slide.blue{background:#294dd8;color:#fff}.slide-top{display:flex;align-items:center;justify-content:space-between;font-size:17px;letter-spacing:2.1px;text-transform:uppercase;line-height:1.3;color:var(--muted);margin-bottom:31px}.dark .slide-top{color:#b8c2db}.blue .slide-top{color:#dfe5ff}.slide-top span:last-child{font-size:14px;letter-spacing:1.5px}.kicker{font-size:20px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin:0 0 24px}.dark .kicker,.blue .kicker{color:var(--coral)}h1,h2,h3,p{margin:0}h1,h2{font-family:var(--display);font-weight:400;line-height:1.08;letter-spacing:-2.3px}h1{font-size:120px}h2{font-size:76px;margin-bottom:24px;max-width:1330px}h3{font-size:32px;line-height:1.3;margin-bottom:17px;letter-spacing:-.6px;font-weight:bold}p,li{font-size:29px;line-height:1.5}.lede{font-size:31px;color:var(--muted);line-height:1.5;max-width:1180px;margin-bottom:30px}.dark .lede{color:#c1cbe2}.blue .lede{color:#e3e8ff}.accent{color:var(--blue)}.dark .accent,.blue .accent{color:var(--coral)}.italic{font-style:italic}.small{font-size:22px;line-height:1.55;color:var(--muted)}.dark .small{color:#b5c0db}.blue .small{color:#e0e7ff}.slide-foot{position:absolute;left:84px;right:84px;bottom:26px;display:flex;justify-content:space-between;gap:25px;font-size:16px;letter-spacing:.3px;color:var(--muted);border-top:1px solid var(--line);padding-top:13px}.dark .slide-foot{color:#b1bfdc;border-color:#45506f}.blue .slide-foot{color:#e2e9ff;border-color:#6a81e4}.slide-foot span:last-child{font-variant-numeric:tabular-nums}.content{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}.columns{display:grid;grid-template-columns:1fr 1fr;gap:82px;align-items:center;flex:1;min-height:0}.columns.top{align-items:start;margin-top:28px}.columns.wide-right{grid-template-columns:0.8fr 1.5fr;gap:56px}.columns.wide-left{grid-template-columns:1.4fr 1fr;gap:60px}.divider-column{border-left:1px solid var(--line);padding-left:58px}.dark .divider-column{border-color:#45506f}.plain-list{list-style:none;padding:0;margin:0;display:grid;gap:24px}.plain-list li{position:relative;padding-left:28px}.plain-list li:before{content:'';position:absolute;left:0;top:18px;width:8px;height:8px;background:var(--blue)}.dark .plain-list li:before{background:var(--coral)}.plain-list.tight{gap:17px}.plain-list.tight li{font-size:27px}.emphasis{font-size:44px;line-height:1.35;font-family:var(--display);font-weight:400;letter-spacing:-.7px}.rule{width:90px;height:5px;background:var(--blue);margin:28px 0}.dark .rule,.blue .rule{background:var(--coral)}.caption{margin-top:19px;font-size:22px;line-height:1.5;color:var(--muted)}.dark .caption{color:#becae2}.highlight-line{padding-top:24px;margin-top:30px;border-top:1px solid var(--line);font-size:27px;line-height:1.5}.dark .highlight-line{border-color:#45506f}.blue .highlight-line{border-color:#6a81e4}.numbers{display:flex;gap:65px;margin:26px 0}.number{font-family:var(--display);font-size:83px;line-height:1.05;color:var(--blue)}.dark .number{color:var(--coral)}.numbers small{display:block;font:20px/1.4 var(--body);color:var(--muted);margin-top:12px;max-width:190px}.dark .numbers small{color:#b8c5df}.cover{justify-content:center;padding-right:240px}.cover .slide-top{position:absolute;top:62px;left:84px;right:84px}.cover .project-subtitle{font-family:var(--display);font-size:65px;line-height:1.12;letter-spacing:-1.5px;color:var(--coral);margin:28px 0 26px}.cover .lede{max-width:965px;font-size:27px;line-height:1.45;margin:0}.cover-line{position:absolute;right:125px;top:224px;bottom:191px;width:1px;background:#4a5578}.cover-index{position:absolute;right:68px;top:217px;font-size:16px;letter-spacing:2px;color:#afbedc;writing-mode:vertical-rl}.flow{display:flex;gap:28px;align-items:stretch;margin:42px 0 28px;padding:0;list-style:none}.flow li{flex:1;position:relative;border-top:2px solid var(--line);padding:23px 12px 0 0;min-width:0}.flow li:not(:last-child):after{content:'→';position:absolute;right:-22px;top:18px;color:var(--blue);font-size:30px}.flow .step{display:block;color:var(--blue);font-size:20px;letter-spacing:1px;margin-bottom:19px}.flow h3{font-size:30px}.flow p{font-size:24px;color:var(--muted)}.dark .flow li{border-color:#657294}.dark .flow .step,.dark .flow li:not(:last-child):after{color:var(--coral)}.dark .flow p{color:#c0cbe2}.matrix{width:100%;border-collapse:collapse;margin-top:12px;font-size:25px;line-height:1.4}.matrix th{font-size:18px;text-align:left;letter-spacing:1px;text-transform:uppercase;padding:14px 20px 14px 0;color:var(--blue);border-bottom:2px solid var(--blue)}.matrix td{padding:17px 30px 17px 0;border-bottom:1px solid var(--line);vertical-align:top}.matrix td:first-child{font-weight:bold}.matrix.compact td{font-size:24px;padding-top:14px;padding-bottom:14px}code{font-family:'Courier New',monospace;font-size:.83em}pre{white-space:pre-wrap;margin:0;background:#1c2748;color:#f2f3ff;padding:30px 35px;font:25px/1.6 'Courier New',monospace;overflow-wrap:anywhere}pre code{font-size:inherit}.code-comment{color:#afbeda}.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin:40px 0}.stages article{border-top:2px solid var(--line);padding-top:25px}.stages h3{font-family:var(--display);font-size:44px;font-weight:400}.stages p{font-size:27px}.stages .label{display:block;color:var(--blue);font-size:18px;letter-spacing:1px;margin-bottom:20px}.sources{display:grid;grid-template-columns:1fr 1fr;gap:16px 55px;margin:26px 0;padding:0;list-style:none}.sources li{font-size:23px;line-height:1.4}.sources small{display:block;font-size:19px;color:var(--muted);margin-top:5px}.dark .sources small{color:#b9c5e0}.notes-source{display:none}.slide:focus{outline:none}
+    .js .player-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:73px;flex-shrink:0;padding:10px 28px 14px;border-top:1px solid #283049}.slide-counter{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.7px}.slide-counter span{color:#a7b4d2}.navigation{display:flex;align-items:center;gap:12px}.navigation button{border:1px solid #4b5572;border-radius:5px;background:transparent;color:#eef1fa;padding:11px 23px;font-size:14px}.navigation #next{background:#345df5;border-color:#345df5;color:#fff;min-width:104px}.slide-topic{justify-self:end;font-size:12px;color:#b3bfda;text-align:right}.deck-progress{height:3px;position:fixed;left:0;bottom:0;background:var(--coral);transition:width .18s ease;z-index:9}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}dialog{color:var(--ink);background:var(--paper);border:0;max-width:min(850px,94vw);width:850px;max-height:86dvh;padding:30px;border-radius:8px;box-shadow:0 20px 80px #0008}dialog::backdrop{background:#070b1bba}dialog h2{font:36px/1.2 var(--display);letter-spacing:-1px;margin-bottom:20px}dialog p{font-size:17px;line-height:1.7}dialog a{color:#294bd1}dialog .modal-head{display:flex;justify-content:space-between;align-items:start;gap:20px}dialog .close{background:transparent;border:1px solid #b2b5c4;padding:7px 12px;color:var(--ink);font-size:14px}.slide-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;margin:12px 0;padding:0}.slide-menu button{background:transparent;border:1px solid #cacbd5;color:var(--ink);width:100%;text-align:left;padding:13px 15px;font:15px/1.4 var(--body)}.slide-menu button:hover,.slide-menu button[aria-current=true]{border-color:var(--blue);background:#e8ebfc}.slide-menu button span{display:inline-block;width:32px;color:#4c63b6}.no-script{padding:18px;background:#e3e7ff;color:var(--ink);font-size:17px}.help{color:#abb8d7;font-size:12px;margin-left:18px}
+    @media(max-width:650px){.js .player-top{height:58px;padding:0 12px;gap:8px}.player-name{font-size:12px}.player-top .help{display:none}.player-actions{gap:5px}.chrome-button{font-size:11px;padding:7px 8px}.js .player-bottom{height:80px;padding:8px 12px;grid-template-columns:1fr auto;gap:8px}.slide-topic{display:none}.navigation{gap:6px}.navigation button{padding:10px 14px;font-size:12px}.slide-counter{font-size:11px}.slide-menu{grid-template-columns:1fr}dialog{padding:22px}.viewport{touch-action:pan-y}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    @media print{@page{size:16in 9in;margin:0}html,body,.js body{width:auto;height:auto;overflow:visible;background:white;display:block}.player-top,.player-bottom,.deck-progress,dialog,.no-script{display:none!important}.viewport,.js .viewport{width:auto;height:auto;overflow:visible;position:static;display:block}.stage,.js .stage{width:auto;height:auto;position:static;transform:none!important;box-shadow:none}.slide,.js .slide,.js .slide.is-active{display:flex!important;width:16in;height:9in;padding:54px 80px 70px;break-after:page;break-inside:avoid;border:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.slide:last-child{break-after:auto}.slide-top{margin-bottom:26px}h2{font-size:70px}.notes-source{display:none!important}}
+
+    /* OSS Atlas custom overrides */
+    .team-list{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid #45506f;padding-top:23px;margin-top:30px;max-width:1140px}
+    .team-list strong{display:block;font-size:26px;line-height:1.3}.team-list span{display:block;font-size:16px;line-height:1.5;color:#b8c5df;margin-top:7px}
+    .cover .project-subtitle{font-size:65px;margin:24px 0 22px}
+    .overview-grid{display:grid;grid-template-columns:.85fr 1.25fr;gap:72px;margin:15px 0 26px}.overview-grid .emphasis{font-size:39px}.overview-grid .plain-list li{font-size:26px}
+    .workflow-strip{border-top:2px solid var(--blue);padding-top:22px;margin-top:14px}.workflow-strip .path{font-size:28px;line-height:1.65;color:var(--blue);margin-top:8px}.workflow-strip .small{font-size:21px;margin-top:11px}
+    .oss-matrix td{padding-top:20px;padding-bottom:20px}.oss-matrix td:first-child{width:22%}.oss-matrix td:last-child{width:28%;font-size:22px}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin:28px 0}
+    .service-card{border-top:3px solid var(--blue);padding-top:24px}
+    .dark .service-card{border-top-color:var(--coral)}
+    .service-card .port{display:block;font-size:17px;letter-spacing:1.5px;color:var(--coral);text-transform:uppercase;margin-bottom:14px}
+    .service-card h3{font-size:34px;line-height:1.2;margin-bottom:14px}
+    .service-card p{font-size:24px;line-height:1.55;color:#c0cbe2}
+    .arch-diagram{margin:14px 0;width:100%;max-height:355px}
+    .detail-layout{display:grid;grid-template-columns:1.1fr 1fr;gap:68px;flex:1;min-height:0;align-items:start;margin-top:14px}
+    .detail-layout pre{font-size:23px;line-height:1.65;padding:28px 32px}
+    .detail-layout .plain-list li{font-size:26px}.detail-layout .plain-list{gap:18px}
+    .big-numbers{display:flex;gap:0;margin:30px 0 24px;border-top:1px solid #6a81e4;border-bottom:1px solid #6a81e4}
+    .big-numbers>div{flex:1;border-right:1px solid #6a81e4;padding:28px 0 28px 42px}
+    .big-numbers>div:last-child{border-right:0}
+    .big-numbers .number{font-size:100px;color:#fff}
+    .big-numbers small{font-size:21px;color:#cdd8ff;margin-top:10px;display:block}
+    .journey-dark{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 44px;margin:24px 0}
+    .journey-dark article{padding-top:20px;border-top:2px solid var(--line)}
+    .journey-dark .stage-label{font-size:17px;letter-spacing:1px;color:var(--blue);display:block;margin-bottom:14px}
+    .journey-dark h3{font-size:30px;line-height:1.3;margin-bottom:10px}
+    .journey-dark p{font-size:24px;color:var(--muted);line-height:1.45}
+    .qa-dark{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center}
+    .qa-dark .qa-heading{font-family:var(--display);font-size:110px;font-weight:400;letter-spacing:-4px;color:var(--coral);line-height:1}
+    .qa-dark .qa-sub{font-size:34px;color:#b8c5df;margin-top:28px;letter-spacing:-.3px}
+    .qa-dark .qa-team{margin-top:48px;display:flex;gap:60px;justify-content:center}
+    .qa-dark .qa-team span{font-size:22px;color:#8fa0c8}
+    .caps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:52px;flex:1;min-height:0;align-items:start;margin-top:30px}
+    .cap{border-top:3px solid var(--blue);padding-top:26px}
+    .cap .cap-label{display:block;font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+    .cap h3{font-size:36px;line-height:1.2;margin-bottom:18px;letter-spacing:-.5px}
+    .cap p{font-size:25px;line-height:1.6;color:var(--muted)}
+    .cap ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:13px}
+    .cap ul li{font-size:23px;line-height:1.45;color:var(--ink);padding-left:20px;position:relative}
+    .cap ul li:before{content:'';position:absolute;left:0;top:14px;width:6px;height:6px;background:var(--blue)}
+
+    /* ── per-slide overflow fixes ───────────────────────────────── */
+    #s2 h2{font-size:52px;margin-bottom:16px}
+    #s2 .overview-grid{margin:8px 0 14px}
+    #s2 .overview-grid .plain-list{gap:20px}
+    #s2 .workflow-strip{margin-top:8px}
+
+    #s4 h2{font-size:55px;margin-bottom:16px}
+    #s4 .oss-matrix td{padding-top:14px;padding-bottom:14px}
+    #s4 .matrix{font-size:22px}
+
+    #s5 .detail-layout pre{font-size:20px;line-height:1.5;padding:22px 28px}
+    #s5 .detail-layout .plain-list{gap:11px}
+
+    #s6 .detail-layout pre{font-size:19px;line-height:1.5;padding:20px 26px}
+
+    #s8 h2{font-size:54px;margin-bottom:14px}
+    #s8 .columns.top{margin-top:14px}
+    #s8 .plain-list.tight{gap:12px}
+    #s8 .plain-list.tight li{font-size:22px}
+
+    #s9 h2{font-size:58px;margin-bottom:14px}
+    #s9 .caps-grid{margin-top:16px;gap:36px}
+    #s9 .cap{padding-top:18px}
+    #s9 .cap .cap-label{font-size:15px;margin-bottom:12px}
+    #s9 .cap h3{font-size:28px;margin-bottom:12px}
+    #s9 .cap p{font-size:21px;line-height:1.5}
+    #s9 .cap ul{gap:9px;margin-top:12px}
+    #s9 .cap ul li{font-size:20px;line-height:1.4}
+
+    #s10 h2{font-size:62px;margin-bottom:14px}
+    #s10 .journey-dark{margin:12px 0;gap:14px 36px}
+    #s10 .journey-dark article{padding-top:14px}
+    #s10 .journey-dark .stage-label{margin-bottom:10px}
+    #s10 .journey-dark h3{margin-bottom:8px}
+    #s10 .journey-dark p{font-size:21px;line-height:1.4}
+  </style>
+</head>
+<body>
+  <header class="player-top">
+    <div>
+      <span class="player-name">OSS Atlas / Faculty presentation</span>
+      <span class="help">← → to move · F for fullscreen</span>
+    </div>
+    <div class="player-actions">
+      <button class="chrome-button" id="open-notes" type="button">Notes</button>
+      <button class="chrome-button" id="open-slides" type="button">Slides</button>
+      <button class="chrome-button" id="fullscreen" type="button" aria-label="Enter fullscreen">Fullscreen</button>
+    </div>
+  </header>
+  <noscript><p class="no-script">Enable JavaScript for slide navigation.</p></noscript>
+  <main class="viewport" aria-label="OSS Atlas slide presentation">
+    <div class="stage">
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 1 — Cover
+═══════════════════════════════════════════════ -->
+<section class="slide dark cover is-active" id="s1" data-title="Project and team" aria-labelledby="title-1" tabindex="-1">
+  <div class="slide-top"><span>Open Source Software Project</span><span>Faculty Presentation / 2026</span></div>
+  <p class="kicker">Open-source software discovery</p>
+  <h1 id="title-1">OSS Atlas</h1>
+  <p class="project-subtitle">Discover. Explore.<br>Compare. Open Source.</p>
+  <p class="lede">A microservices platform that unifies a structured software catalogue with live GitHub repository discovery — so the right open-source project is always one search away.</p>
+  <div class="team-list">
+    <div><strong>Meghana Anumula</strong><span>Discovery Service &amp; Source Integration</span></div>
+    <div><strong>Komuravelli Vishnu Vardhan</strong><span>Catalogue Service &amp; Source Integration</span></div>
+    <div><strong>Naveen Kumar Bandravally</strong><span>Frontend · React, TypeScript, Vite</span></div>
+  </div>
+  <div class="cover-line" aria-hidden="true"></div>
+  <span class="cover-index" aria-hidden="true">OSS PROJECT / TEAM PRESENTATION</span>
+  <div class="slide-foot"><span>Java 21 · Spring Boot · React · TypeScript · PostgreSQL · MIT License</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>Introduce the team. OSS Atlas is a full-stack microservices project submitted as a university OSS project for the November 2026 deadline. The platform lets users browse a curated catalogue, search and filter, trigger live GitHub discovery, bookmark projects, and compare them side-by-side.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 2 — Problem & Solution
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s2" data-title="Problem and solution" aria-labelledby="title-2" tabindex="-1">
+  <div class="slide-top"><span>01 / About the project</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-2">Finding the right open-source project is hard.</h2>
+  <div class="overview-grid">
+    <div>
+      <p class="emphasis">Catalogues go <em>stale.</em></p>
+      <div class="rule"></div>
+      <p class="emphasis">GitHub is vast but <em class="accent">hard to filter.</em></p>
+    </div>
+    <div>
+      <ul class="plain-list">
+        <li><strong>Browse the catalogue.</strong> Curated projects organised by language, licence, and topic — always up to date.</li>
+        <li><strong>Search and filter.</strong> Keyword, language, licence, stars — find the right project in seconds.</li>
+        <li><strong>Discover beyond the catalogue.</strong> Query GitHub live and immediately see which results are new versus already catalogued.</li>
+        <li><strong>Compare and bookmark.</strong> Side-by-side health scores, winner labels, and a personal bookmark list that works across catalogue and discovery.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="workflow-strip">
+    <p class="small"><strong>USER JOURNEY</strong></p>
+    <p class="path">Search → Filter → Bookmark → Discover → Compare → Explore detail</p>
+    <p class="small">Every step is live — no manual refresh, no stale snapshot.</p>
+  </div>
+  <div class="slide-foot"><span>Catalogue is the source of truth · Discovery augments, not replaces, it</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The core insight: a catalogue and a live search are complementary. The catalogue gives structure and curation; GitHub discovery gives breadth. By deduplicating on the fly, users always know whether a discovered project is new to them or already in the catalogue. Bookmarks and comparison are cross-cutting — they work on both catalogue and discovered projects.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 3 — Architecture
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s3" data-title="Architecture" aria-labelledby="title-3" tabindex="-1">
+  <div class="slide-top"><span>02 / System design</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-3">Three services, one platform</h2>
+
+  <svg class="arch-diagram" viewBox="0 0 1420 345" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Architecture diagram showing Frontend connecting to Catalogue Service and Discovery Service, which connects to Source Integration Service and then to GitHub API">
+    <!-- Frontend box -->
+    <rect x="20" y="85" width="230" height="115" rx="8" fill="#eef1ff" stroke="#c0c8f0" stroke-width="1.5"/>
+    <text x="135" y="130" font-family="'Trebuchet MS',sans-serif" font-size="17" fill="#345df5" text-anchor="middle" letter-spacing="1">FRONTEND</text>
+    <text x="135" y="156" font-family="'Trebuchet MS',sans-serif" font-size="21" fill="#172141" text-anchor="middle">React · TypeScript</text>
+    <text x="135" y="181" font-family="'Trebuchet MS',sans-serif" font-size="16" fill="#5b6275" text-anchor="middle">port 5173</text>
+
+    <!-- Arrow: Frontend → Catalogue -->
+    <line x1="250" y1="125" x2="314" y2="125" stroke="#c0c8f0" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <polygon points="314,119 326,125 314,131" fill="#c0c8f0"/>
+    <text x="282" y="114" font-family="'Trebuchet MS',sans-serif" font-size="13" fill="#5b6275" text-anchor="middle">REST</text>
+
+    <!-- Arrow: Frontend → Discovery -->
+    <line x1="250" y1="162" x2="314" y2="248" stroke="#c0c8f0" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <polygon points="311,243 326,252 314,257" fill="#c0c8f0"/>
+    <text x="275" y="223" font-family="'Trebuchet MS',sans-serif" font-size="13" fill="#5b6275" text-anchor="middle">REST</text>
+
+    <!-- Catalogue Service box -->
+    <rect x="326" y="58" width="268" height="128" rx="8" fill="#fff" stroke="#345df5" stroke-width="2"/>
+    <text x="460" y="100" font-family="'Trebuchet MS',sans-serif" font-size="16" fill="#345df5" text-anchor="middle" letter-spacing="1">CATALOGUE SERVICE</text>
+    <text x="460" y="126" font-family="'Trebuchet MS',sans-serif" font-size="21" fill="#172141" text-anchor="middle">Spring Boot · PostgreSQL</text>
+    <text x="460" y="152" font-family="'Trebuchet MS',sans-serif" font-size="15" fill="#5b6275" text-anchor="middle">port 8081</text>
+    <text x="460" y="174" font-family="'Trebuchet MS',sans-serif" font-size="14" fill="#5b6275" text-anchor="middle">search · filter · ingest · paginate</text>
+
+    <!-- Arrow: Catalogue → DB -->
+    <line x1="594" y1="125" x2="672" y2="125" stroke="#c0c8f0" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <polygon points="672,119 684,125 672,131" fill="#c0c8f0"/>
+
+    <!-- PostgreSQL box -->
+    <rect x="684" y="90" width="186" height="78" rx="8" fill="#f6f3ef" stroke="#d1d2dc" stroke-width="1.5"/>
+    <text x="777" y="127" font-family="'Trebuchet MS',sans-serif" font-size="20" fill="#172141" text-anchor="middle">PostgreSQL</text>
+    <text x="777" y="153" font-family="'Trebuchet MS',sans-serif" font-size="14" fill="#5b6275" text-anchor="middle">software_projects</text>
+
+    <!-- Discovery Service box -->
+    <rect x="326" y="210" width="268" height="128" rx="8" fill="#fff" stroke="#345df5" stroke-width="2"/>
+    <text x="460" y="252" font-family="'Trebuchet MS',sans-serif" font-size="16" fill="#345df5" text-anchor="middle" letter-spacing="1">DISCOVERY SERVICE</text>
+    <text x="460" y="278" font-family="'Trebuchet MS',sans-serif" font-size="21" fill="#172141" text-anchor="middle">Spring Boot · No DB</text>
+    <text x="460" y="302" font-family="'Trebuchet MS',sans-serif" font-size="15" fill="#5b6275" text-anchor="middle">port 8082</text>
+    <text x="460" y="324" font-family="'Trebuchet MS',sans-serif" font-size="14" fill="#5b6275" text-anchor="middle">dedup · orchestrate · enrich</text>
+
+    <!-- Arrow: Discovery → Source Integration -->
+    <line x1="594" y1="272" x2="672" y2="272" stroke="#c0c8f0" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <polygon points="672,266 684,272 672,278" fill="#c0c8f0"/>
+    <text x="633" y="261" font-family="'Trebuchet MS',sans-serif" font-size="13" fill="#5b6275" text-anchor="middle">REST</text>
+
+    <!-- Source Integration box -->
+    <rect x="684" y="210" width="268" height="128" rx="8" fill="#fff" stroke="#c0c8f0" stroke-width="1.5"/>
+    <text x="818" y="252" font-family="'Trebuchet MS',sans-serif" font-size="15" fill="#345df5" text-anchor="middle" letter-spacing="1">SOURCE INTEGRATION</text>
+    <text x="818" y="278" font-family="'Trebuchet MS',sans-serif" font-size="21" fill="#172141" text-anchor="middle">Spring Boot · No DB</text>
+    <text x="818" y="302" font-family="'Trebuchet MS',sans-serif" font-size="15" fill="#5b6275" text-anchor="middle">port 8083</text>
+    <text x="818" y="324" font-family="'Trebuchet MS',sans-serif" font-size="14" fill="#5b6275" text-anchor="middle">GitHub REST API client</text>
+
+    <!-- Arrow: Source Integration → GitHub -->
+    <line x1="952" y1="272" x2="1030" y2="272" stroke="#c0c8f0" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <polygon points="1030,266 1042,272 1030,278" fill="#c0c8f0"/>
+
+    <!-- GitHub API box -->
+    <rect x="1042" y="237" width="196" height="84" rx="8" fill="#f6f3ef" stroke="#d1d2dc" stroke-width="1.5"/>
+    <text x="1140" y="276" font-family="'Trebuchet MS',sans-serif" font-size="20" fill="#172141" text-anchor="middle">GitHub API</text>
+    <text x="1140" y="302" font-family="'Trebuchet MS',sans-serif" font-size="14" fill="#5b6275" text-anchor="middle">REST · token auth</text>
+
+    <!-- Arrow: Discovery reads Catalogue for dedup -->
+    <line x1="460" y1="210" x2="460" y2="186" stroke="#c0c8f0" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <polygon points="454,186 460,174 466,186" fill="#c0c8f0"/>
+    <text x="494" y="203" font-family="'Trebuchet MS',sans-serif" font-size="13" fill="#5b6275">dedup check</text>
+  </svg>
+
+  <p class="caption"><strong>Separation of concerns:</strong> Catalogue owns persistence. Discovery orchestrates. Source Integration isolates the GitHub dependency. Frontend never calls GitHub directly.</p>
+  <div class="slide-foot"><span>All services communicate over HTTP REST · Docker Compose for local development</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The key architectural rule: no external provider writes directly to the Catalogue DB. The Discovery Service orchestrates: it asks Source Integration to query GitHub, then checks the Catalogue for duplicates before returning enriched results to the frontend. This keeps service boundaries clean and testable.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 4 — OSS Practices
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s4" data-title="Open-source practices" aria-labelledby="title-4" tabindex="-1">
+  <div class="slide-top"><span>03 / OSS perspective</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-4">Open-source practices, with evidence</h2>
+  <table class="matrix oss-matrix">
+    <thead><tr><th>Practice</th><th>How we applied it</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Access &amp; reuse</td><td>Public repository with permission to use, modify, and redistribute under MIT.</td><td>MIT <code>LICENSE</code> file · public GitHub repo</td></tr>
+      <tr><td>Open contribution</td><td>Feature branches, pull requests, and descriptive commit messages throughout.</td><td>16 merged PRs · 48 commits</td></tr>
+      <tr><td>Transparent review</td><td>All changes reviewed and merged via pull request — no direct pushes to main.</td><td>PRs #1–#20 on GitHub</td></tr>
+      <tr><td>Maintainability</td><td>JUnit 5 + Mockito (backend), Vitest (frontend), Flyway migrations, Docker Compose.</td><td>Test suites in all 3 services</td></tr>
+    </tbody>
+  </table>
+  <p class="caption"><strong>Service boundary discipline:</strong> enforced across all PRs — catalogue, discovery, source integration, and frontend each own their layer.</p>
+  <div class="slide-foot"><span>All evidence is observable in the public repository history</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The MIT license allows free use, modification, and redistribution with attribution. All 20 PRs went through the standard branch→PR→review→merge flow. The test suites in all three services give confidence that service contracts are correct. Flyway migrations ensure the database schema is version-controlled.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 5 — Catalogue Service
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s5" data-title="Catalogue Service" aria-labelledby="title-5" tabindex="-1">
+  <div class="slide-top"><span>04 / Backend — Catalogue</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-5">Catalogue Service — the data core</h2>
+  <div class="detail-layout">
+    <div>
+      <pre><code><span class="code-comment"># Key REST endpoints</span>
+GET  /api/projects
+     ?q=&amp;language=&amp;license=
+     &amp;topic=&amp;page=&amp;size=&amp;sortBy=
+
+GET  /api/projects/{id}
+
+GET  /api/projects/search
+     (keyword + multi-field filter)
+
+GET  /api/projects/stats
+     (health, language &amp; licence totals)</code></pre>
+      <p class="caption" style="margin-top:16px">Full-text search, multi-field filtering, and paginated responses. Stats endpoint aggregates health, language, and licence distribution across all catalogued projects.</p>
+    </div>
+    <div>
+      <h3>What it owns</h3>
+      <ul class="plain-list">
+        <li>PostgreSQL <code>projects</code> table, versioned with <strong>Flyway</strong> migrations</li>
+        <li><strong>Full-text search</strong> across name, description, and topics</li>
+        <li>Filter by language, licence, and topic with pagination</li>
+        <li>Deduplication on GitHub URL — no duplicate projects</li>
+        <li>Stats aggregation: health distribution, top languages, licence breakdown</li>
+        <li>JUnit 5 + Mockito test suite covering controller and service layers</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Spring Boot 3 · Java 21 · Spring Data JPA · PostgreSQL · port 8081</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The Catalogue Service is the single source of truth for project data. It owns the database schema, all CRUD operations, and the search/filter API. The Discovery Service reads from it (for deduplication) but never writes directly — only the import endpoint on the Discovery Service triggers catalogue writes. Flyway V1 creates the schema; V2 seeds initial data. The /stats endpoint powers the StatsPanel on the Browse Catalogue page.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 6 — Discovery Service
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s6" data-title="Discovery Service" aria-labelledby="title-6" tabindex="-1">
+  <div class="slide-top"><span>05 / Backend — Discovery</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-6">Discovery Service — live GitHub search</h2>
+  <div class="detail-layout">
+    <div>
+      <pre><code><span class="code-comment"># Search GitHub live</span>
+POST /api/discovery/search
+{
+  "query": "authentication",
+  "minStars": 500,
+  "license": "MIT",
+  "language": "TypeScript",
+  "limit": 10
+}
+
+<span class="code-comment"># Import selected projects</span>
+POST /api/discovery/import
+[ { name, githubUrl, stars, … } ]
+
+<span class="code-comment"># Response per result</span>
+{ "indexed": true | false,
+  "stars": 22841, … }</code></pre>
+    </div>
+    <div>
+      <h3>What it does</h3>
+      <ul class="plain-list">
+        <li>Calls <strong>Source Integration Service</strong> to query GitHub — never touches GitHub directly</li>
+        <li>Checks every result against the Catalogue for <strong>deduplication</strong></li>
+        <li>Returns <code>indexed: true/false</code> per project so users see what is already catalogued</li>
+        <li>Supports <strong>minStars</strong> and <strong>license</strong> filters beyond basic keyword search</li>
+        <li>Explicit <strong>import endpoint</strong> — users choose which discovered projects to ingest</li>
+        <li>Stateless — no database, fully orchestrated</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Spring Boot 3 · Java 21 · RestClient · port 8082 · no persistence layer</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The Discovery Service is intentionally stateless. POST /api/discovery/search delegates to Source Integration for all GitHub calls and to the Catalogue for deduplication. The indexed true/false distinction is the most user-visible feature of discovery — it tells users whether a result is already curated. Import is a separate explicit action, not automatic.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 7 — Source Integration Service
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s7" data-title="Source Integration Service" aria-labelledby="title-7" tabindex="-1">
+  <div class="slide-top"><span>06 / Backend — Source Integration</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-7" style="font-size:62px;margin-bottom:14px">Source Integration — GitHub abstraction layer</h2>
+  <div class="columns top" style="margin-top:8px">
+    <div>
+      <p class="emphasis" style="font-size:36px;margin-bottom:0">The only service<br>that talks to GitHub.</p>
+      <div class="rule" style="margin:12px 0"></div>
+      <ul class="plain-list tight">
+        <li>Wraps the GitHub REST API with token-authenticated <code>RestClient</code></li>
+        <li>Exposes a clean internal REST interface — the rest of the platform never imports a GitHub SDK</li>
+        <li>Supports <strong>repository search</strong> and <strong>single-repo fetch</strong></li>
+        <li>GitHub token injected via environment variable — never hardcoded</li>
+        <li>Stateless — no database</li>
+      </ul>
+    </div>
+    <div class="divider-column">
+      <h3>Why it's a separate service</h3>
+      <p style="font-size:26px;line-height:1.6;margin-bottom:14px">Isolates the external dependency. If GitHub changes its API or rate limits, only one service needs updating. The Discovery Service stays unaware of which provider it queries.</p>
+      <h3>Internal endpoints</h3>
+      <ul class="plain-list tight">
+        <li><code>GET /internal/projects/search?q=…</code></li>
+        <li><code>GET /internal/projects/{owner}/{repo}</code></li>
+      </ul>
+      <p class="caption" style="margin-top:18px">port 8083 · Java 21 · Spring Boot 3 · called only by Discovery Service</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span>Principle: no external provider dependency leaks into Catalogue or Discovery</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The Source Integration Service is the boundary between our internal platform and the outside world. By isolating it, we can mock it in Discovery Service tests, swap providers in future (GitLab, npm, etc.), and keep GitHub rate-limit handling in one place. It is never called directly by the frontend.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 8 — Frontend
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s8" data-title="Frontend" aria-labelledby="title-8" tabindex="-1">
+  <div class="slide-top"><span>07 / Frontend</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-8">Frontend — search, discover, compare, bookmark</h2>
+  <div class="columns top" style="gap:60px">
+    <div>
+      <h3>Six pages</h3>
+      <ul class="plain-list tight" style="margin-bottom:28px">
+        <li><strong>Home</strong> — hero, feature overview, global search entry point</li>
+        <li><strong>Explore</strong> — paginated catalogue with live filters and stats panel</li>
+        <li><strong>Discovery</strong> — advanced GitHub search with minStars, licence, language</li>
+        <li><strong>Project Details</strong> — full project view, health score, similar projects</li>
+        <li><strong>Bookmarks</strong> — personal saved list, persisted in localStorage</li>
+        <li><strong>Compare</strong> — side-by-side table with health scores and winner labels</li>
+      </ul>
+    </div>
+    <div class="divider-column">
+      <h3>Key components</h3>
+      <ul class="plain-list tight">
+        <li><strong>ProjectCard</strong> — health badge, bookmark ribbon, compare toggle</li>
+        <li><strong>StatsPanel</strong> — catalogue health, language &amp; licence strip</li>
+        <li><strong>CompareBar</strong> — fixed-bottom chip selector; navigates to /compare</li>
+        <li><strong>FilterPanel</strong> — keyword, language, licence, topic selectors</li>
+        <li><strong>useBookmarks</strong> — localStorage hook shared across all pages</li>
+        <li><strong>LoadingState / ErrorState / EmptyState</strong></li>
+      </ul>
+      <p class="caption" style="margin-top:22px">React 18 · TypeScript · Vite · React Router · port 5173 (dev)</p>
+    </div>
+  </div>
+  <div class="slide-foot"><span>All API calls go through apiClient.ts — a single abstraction layer over fetch</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The six-page structure covers the full user journey. The useBookmarks hook uses localStorage so bookmarks persist across sessions without a backend. CompareBar lets users select up to 3 projects anywhere in the catalogue, then navigates to /compare using sessionStorage to pass data. The StatsPanel fetches from the catalogue /stats endpoint to give a live catalogue health overview.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 9 — Numbers
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s9" data-title="What we built" aria-labelledby="title-9" tabindex="-1">
+  <div class="slide-top"><span>08 / Platform capabilities</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-9">What users can do</h2>
+  <div class="caps-grid">
+    <div class="cap">
+      <span class="cap-label">Catalogue</span>
+      <h3>Browse, filter &amp; bookmark</h3>
+      <p>A structured library with live stats — always searchable, always current.</p>
+      <ul>
+        <li>Full-text search with language, licence, and topic filters</li>
+        <li>Stats panel: health distribution, top languages, licence breakdown</li>
+        <li>Health badge per project (Active / Healthy / Slow / Inactive)</li>
+        <li>Bookmark any project — count badge in the navbar updates instantly</li>
+        <li>Select up to 3 projects to compare via the bottom CompareBar</li>
+      </ul>
+    </div>
+    <div class="cap">
+      <span class="cap-label">Discovery &amp; Compare</span>
+      <h3>Search GitHub live &amp; compare side-by-side</h3>
+      <p>Not everything is catalogued. Discovery fills the gap — comparison decides.</p>
+      <ul>
+        <li>Query GitHub with keyword, min-stars, language, and licence filters</li>
+        <li>Every result tagged <strong>indexed</strong> or <strong>new</strong> — no guessing</li>
+        <li>Bookmark discovered projects alongside catalogue ones</li>
+        <li>Compare page: health scores 0–100 with progress bars</li>
+        <li>BEST / MOST / FEWEST / NEWEST winner labels per metric row</li>
+      </ul>
+    </div>
+    <div class="cap">
+      <span class="cap-label">Project detail</span>
+      <h3>Inspect any project in depth</h3>
+      <p>Everything needed to evaluate a project, without leaving the platform.</p>
+      <ul>
+        <li>Stars, forks, language, licence, topics, and direct GitHub link</li>
+        <li>Health score calculated from last-activity date</li>
+        <li>Similar projects section — same language, different picks</li>
+        <li>Bookmark button in the page header</li>
+        <li>Works for both catalogue projects and freshly discovered ones</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-foot"><span>React frontend · Catalogue Service · Discovery Service · Source Integration · GitHub API</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>This slide is user-facing rather than technical. The three columns map to the three main user flows. Bookmarks are cross-cutting — they appear on the Explore, Discovery, and Detail pages. The compare flow starts with CompareBar chips on the catalogue page and ends on the full /compare page.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 10 — Challenges & Lessons
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s10" data-title="Challenges and lessons" aria-labelledby="title-10" tabindex="-1">
+  <div class="slide-top"><span>09 / Reflection</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-10">What we learned building this</h2>
+  <div class="journey-dark">
+    <article>
+      <span class="stage-label">SERVICE BOUNDARIES</span>
+      <h3>Discipline pays off</h3>
+      <p>Keeping the GitHub dependency inside Source Integration made the Discovery Service tests fast and reliable. Mocking one HTTP client instead of the entire GitHub API was straightforward.</p>
+    </article>
+    <article>
+      <span class="stage-label">API CONTRACTS</span>
+      <h3>Agree on the shape first</h3>
+      <p>Early mismatches between the Discovery request shape and the spec required a dedicated fix PR. Defining DTOs before writing the implementation would have saved time across all three services.</p>
+    </article>
+    <article>
+      <span class="stage-label">RESILIENT FRONTEND</span>
+      <h3>Backend state is unpredictable</h3>
+      <p>Building the UI to assume the backend might be unavailable led to the client-side filter fallback. Demos are more stable when the frontend gracefully degrades instead of crashing.</p>
+    </article>
+    <article>
+      <span class="stage-label">MIGRATIONS</span>
+      <h3>Version-control your schema</h3>
+      <p>Flyway made database changes trackable and reversible. Every schema addition — including the stats aggregation queries — arrived as a numbered migration with a clear audit trail.</p>
+    </article>
+    <article>
+      <span class="stage-label">TESTING STRATEGY</span>
+      <h3>Test at the right layer</h3>
+      <p>Unit tests with mocked dependencies kept the test suite fast. Integration tests would add confidence but require a running database — a trade-off worth revisiting in a production deployment.</p>
+    </article>
+    <article>
+      <span class="stage-label">OPEN SOURCE</span>
+      <h3>Structure enables collaboration</h3>
+      <p>Feature branches and pull requests meant conflicts were resolved in review, not on main. Even a three-person team benefits from treating every change as a code review opportunity.</p>
+    </article>
+  </div>
+  <div class="slide-foot"><span>Six lessons from 16 merged PRs, 48 commits, and one deadline</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>These are genuine observations from the development process. The API contract lesson came from the fix PRs (#10, #11, #12) that realigned services to the spec after they diverged during parallel development. The resilient frontend came from #12 specifically. The stats aggregation is a good example of Flyway enabling incremental schema evolution.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 11 — Next Steps
+═══════════════════════════════════════════════ -->
+<section class="slide" id="s11" data-title="Next steps" aria-labelledby="title-11" tabindex="-1">
+  <div class="slide-top"><span>10 / Looking ahead</span><span>OSS Atlas / 2026</span></div>
+  <h2 id="title-11">Where OSS Atlas could go next</h2>
+  <ul class="flow">
+    <li>
+      <span class="step">EXTEND</span>
+      <h3>More sources</h3>
+      <p>GitLab, npm, and PyPI as additional discovery sources — Source Integration isolates the change.</p>
+    </li>
+    <li>
+      <span class="step">ENRICH</span>
+      <h3>Richer metadata</h3>
+      <p>Contributor count, last-commit recency, open-issue ratio, and dependency graphs to surface project health.</p>
+    </li>
+    <li>
+      <span class="step">PERSONALISE</span>
+      <h3>Server-side persistence</h3>
+      <p>Bookmarks are live but stored locally — moving them server-side adds user accounts, cross-device sync, and shared lists.</p>
+    </li>
+    <li>
+      <span class="step">INTELLIGENCE</span>
+      <h3>RAG &amp; AI agent</h3>
+      <p>RAG-powered search insights on catalogue data (issue #29) and an AI agent to interpret discovery queries and generate optimal GitHub searches (issue #30).</p>
+    </li>
+    <li>
+      <span class="step">DEPLOY</span>
+      <h3>Cloud deployment</h3>
+      <p>Kubernetes manifests or Render/Fly.io so the platform is accessible without local Docker.</p>
+    </li>
+  </ul>
+  <div class="slide-foot"><span>The microservices foundation makes each of these independently deployable</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>The architectural decision to isolate GitHub behind Source Integration specifically enables the "more sources" extension. The bookmarks personalisation step builds on the useBookmarks hook already in production — it just needs a backend API instead of localStorage. The RAG and AI agent items are already filed as GitHub issues #29 and #30.</p></aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 12 — Q&A
+═══════════════════════════════════════════════ -->
+<section class="slide dark" id="s12" data-title="Questions" aria-labelledby="title-12" tabindex="-1">
+  <div class="slide-top"><span>OSS Atlas</span><span>Faculty Presentation / 2026</span></div>
+  <div class="qa-dark">
+    <p class="qa-heading">Q &amp; A</p>
+    <p class="qa-sub">Thank you for your time.</p>
+    <div class="qa-team">
+      <span>Meghana Anumula</span>
+      <span>Komuravelli Vishnu Vardhan</span>
+      <span>Naveen Kumar Bandravally</span>
+    </div>
+  </div>
+  <div class="slide-foot"><span>github.com/vishnu-593/oss-atlas · MIT License · Java 21 · Spring Boot · React · TypeScript</span><span class="page-no"></span></div>
+  <aside class="notes-source"><p>Open to questions on architecture decisions, the resilient frontend approach, service boundary choices, testing strategy, the bookmarks and compare features, or the OSS practices applied.</p></aside>
+</section>
+
+    </div>
+  </main>
+
+  <footer class="player-bottom">
+    <div class="slide-counter"><b id="slide-current">01</b><span> / <span id="slide-total">12</span></span></div>
+    <nav class="navigation" aria-label="Slide navigation">
+      <button id="previous" type="button" disabled>← Previous</button>
+      <button id="next" type="button">Next →</button>
+    </nav>
+    <div class="slide-topic" id="slide-topic">OSS Atlas</div>
+  </footer>
+  <div class="deck-progress" aria-hidden="true"></div>
+  <p id="announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+  <dialog id="slide-dialog" aria-labelledby="slide-dialog-title">
+    <div class="modal-head"><h2 id="slide-dialog-title">Choose a slide</h2><button class="close" type="button" data-close>Close</button></div>
+    <ol class="slide-menu"></ol>
+    <p style="font-size:13px;margin-top:18px">Keyboard: ← / →, Page Up / Down, Space, Home / End. F toggles fullscreen.</p>
+    <button class="close" id="print-deck" type="button" style="margin-top:16px">Print / save as PDF</button>
+  </dialog>
+
+  <dialog id="notes-dialog" aria-labelledby="notes-title">
+    <div class="modal-head"><h2 id="notes-title">Presenter notes</h2><button class="close" type="button" data-close>Close</button></div>
+    <div id="notes-content"></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const slides = [...document.querySelectorAll('.slide')];
+      const previous = document.getElementById('previous');
+      const next = document.getElementById('next');
+      const viewport = document.querySelector('.viewport');
+      const slideDialog = document.getElementById('slide-dialog');
+      const notesDialog = document.getElementById('notes-dialog');
+      const fullscreen = document.getElementById('fullscreen');
+      const pad = n => String(n).padStart(2, '0');
+      let current = 0;
+      slides.forEach((slide, index) => {
+        slide.querySelector('.page-no').textContent = pad(index + 1) + ' / ' + pad(slides.length);
+        slide.setAttribute('role', 'group');
+        slide.setAttribute('aria-roledescription', 'slide');
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        const number = document.createElement('span');
+        number.textContent = pad(index + 1);
+        button.append(number, document.createTextNode(slide.dataset.title));
+        button.addEventListener('click', () => { slideDialog.close(); show(index, true, true); });
+        item.append(button);
+        document.querySelector('.slide-menu').append(item);
+      });
+      const menuButtons = [...document.querySelectorAll('.slide-menu button')];
+      function fit() {
+        const space = viewport.getBoundingClientRect();
+        document.documentElement.style.setProperty('--scale', Math.max(.05, Math.min((space.width - 24) / 1600, (space.height - 18) / 900)));
+      }
+      function show(index, updateHash = true, focus = false) {
+        current = Math.max(0, Math.min(index, slides.length - 1));
+        slides.forEach((slide, i) => {
+          const active = i === current;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+          slide.inert = !active;
+          menuButtons[i].setAttribute('aria-current', String(active));
+        });
+        previous.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        document.getElementById('slide-current').textContent = pad(current + 1);
+        document.getElementById('slide-total').textContent = pad(slides.length);
+        document.getElementById('slide-topic').textContent = slides[current].dataset.title;
+        document.querySelector('.deck-progress').style.width = ((current + 1) / slides.length * 100) + '%';
+        document.getElementById('announcement').textContent = 'Slide ' + (current + 1) + ' of ' + slides.length + ': ' + slides[current].dataset.title;
+        if (updateHash && location.hash !== '#' + slides[current].id) history.pushState(null, '', '#' + slides[current].id);
+        if (focus) slides[current].focus({ preventScroll: true });
+      }
+      function fromHash() {
+        const index = slides.findIndex(slide => '#' + slide.id === location.hash);
+        show(index < 0 ? 0 : index, false);
+      }
+      async function toggleFullscreen() {
+        try {
+          if (document.fullscreenElement) await document.exitFullscreen();
+          else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        } catch { document.getElementById('announcement').textContent = 'Fullscreen is unavailable in this browser.'; }
+      }
+      previous.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      document.getElementById('open-slides').addEventListener('click', () => slideDialog.showModal());
+      document.getElementById('open-notes').addEventListener('click', () => {
+        document.getElementById('notes-title').textContent = pad(current + 1) + ' / ' + slides[current].dataset.title;
+        document.getElementById('notes-content').innerHTML = slides[current].querySelector('.notes-source').innerHTML;
+        notesDialog.showModal();
+      });
+      document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+      fullscreen.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', () => {
+        fullscreen.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+        fullscreen.setAttribute('aria-label', document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen');
+        fit();
+      });
+      document.getElementById('print-deck').addEventListener('click', () => { slideDialog.close(); window.print(); });
+      document.addEventListener('keydown', event => {
+        if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable=true]')) return;
+        if (['ArrowRight','ArrowDown','PageDown'].includes(event.key)) { event.preventDefault(); show(current + 1, true, true); }
+        else if (['ArrowLeft','ArrowUp','PageUp'].includes(event.key)) { event.preventDefault(); show(current - 1, true, true); }
+        else if (event.key === 'Home') { event.preventDefault(); show(0, true, true); }
+        else if (event.key === 'End') { event.preventDefault(); show(slides.length - 1, true, true); }
+        else if (event.key === ' ' && !event.target.closest('button,a')) { event.preventDefault(); show(current + (event.shiftKey ? -1 : 1), true, true); }
+        else if (event.key.toLowerCase() === 'f') { event.preventDefault(); toggleFullscreen(); }
+      });
+      window.addEventListener('hashchange', fromHash);
+      window.addEventListener('popstate', fromHash);
+      window.addEventListener('resize', fit);
+      document.documentElement.classList.add('js');
+      fromHash(); fit();
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(viewport);
+    })();
+  </script>
+</body>
+</html>
