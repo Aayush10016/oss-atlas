@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import type { ProjectFilters, Project } from '../types/project'
+import type { ProjectFilters } from '../types/project'
 import { useProjects } from '../hooks/useProjects'
 import { useBookmarks } from '../hooks/useBookmarks'
+import { useCompare } from '../context/CompareContext'
 import { ProjectCard } from '../components/ProjectCard'
 import { FilterPanel } from '../components/FilterPanel'
 import { Pagination } from '../components/Pagination'
@@ -21,7 +22,7 @@ export function ExplorePage() {
   const [page, setPage] = useState(0)
   const { data, loading, error, reload } = useProjects(filters, page)
   const { toggle: toggleBookmark, isBookmarked } = useBookmarks()
-  const [compareMap, setCompareMap] = useState<Map<string, Project>>(new Map())
+  const { selected } = useCompare()
 
   useEffect(() => {
     const q = searchParams.get('q')
@@ -39,22 +40,8 @@ export function ExplorePage() {
     handleFiltersChange({ ...filters, search: q })
   }
 
-  function handleToggleCompare(project: Project) {
-    setCompareMap(prev => {
-      const next = new Map(prev)
-      if (next.has(project.id)) {
-        next.delete(project.id)
-      } else if (next.size < 3) {
-        next.set(project.id, project)
-      }
-      return next
-    })
-  }
-
-  const compareProjects = Array.from(compareMap.values())
-
   return (
-    <div className="explore-page" style={{ paddingBottom: compareProjects.length > 0 ? '14rem' : undefined }}>
+    <div className="explore-page" style={{ paddingBottom: selected.length > 0 ? '14rem' : undefined }}>
       <div className="explore-header">
         <h1>Browse Catalogue</h1>
         <p>Explore {data?.totalElements ?? '…'} open-source projects</p>
@@ -91,8 +78,6 @@ export function ExplorePage() {
                       project={p}
                       bookmarked={isBookmarked(p.id)}
                       onToggleBookmark={toggleBookmark}
-                      compareSelected={compareMap.has(p.id)}
-                      onToggleCompare={handleToggleCompare}
                     />
                   ))}
                 </div>
@@ -103,11 +88,7 @@ export function ExplorePage() {
         </div>
       </div>
 
-      <CompareBar
-        projects={compareProjects}
-        onRemove={id => setCompareMap(prev => { const m = new Map(prev); m.delete(id); return m })}
-        onClear={() => setCompareMap(new Map())}
-      />
+      <CompareBar />
     </div>
   )
 }
