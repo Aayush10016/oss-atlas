@@ -22,11 +22,9 @@ function healthClass(label?: string): string {
 interface Props {
   project: Project
   badge?: 'indexed' | 'discovered'
-  bookmarked?: boolean
-  onToggleBookmark?: (project: Project) => void
 }
 
-export function ProjectCard({ project, badge, bookmarked, onToggleBookmark }: Props) {
+export function ProjectCard({ project, badge }: Props) {
   const { isSelected, toggle, atMax } = useCompare()
   const selected = isSelected(project.id)
   const isExternal = String(project.id).startsWith('http')
@@ -35,32 +33,17 @@ export function ProjectCard({ project, badge, bookmarked, onToggleBookmark }: Pr
     <>
       <div className="card-header">
         <span className="card-name">{project.name}</span>
-        <div className="card-header-actions">
-          {onToggleBookmark && (
-            <button
-              className={`card-bookmark${bookmarked ? ' card-bookmark--on' : ''}`}
-              onClick={e => { e.preventDefault(); e.stopPropagation(); onToggleBookmark(project) }}
-              title={bookmarked ? 'Remove bookmark' : 'Bookmark this project'}
-              aria-label={bookmarked ? 'Remove bookmark' : 'Bookmark this project'}
-            >
-              <svg viewBox="0 0 12 15" fill={bookmarked ? 'currentColor' : 'none'} aria-hidden="true">
-                <path d="M2 1.5h8a.5.5 0 01.5.5v11l-4.5-2.8L1.5 13V2a.5.5 0 01.5-.5z"
-                  stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round"/>
-              </svg>
-            </button>
+        <div className="card-badges">
+          {project.healthLabel && (
+            <span className={`card-badge health-badge ${healthClass(project.healthLabel)}`}>
+              {project.healthLabel}
+            </span>
           )}
-          <div className="card-badges">
-            {project.healthLabel && (
-              <span className={`card-badge health-badge ${healthClass(project.healthLabel)}`}>
-                {project.healthLabel}
-              </span>
-            )}
-            {badge && (
-              <span className={`card-badge badge-${badge}`}>
-                {badge === 'indexed' ? 'Indexed' : 'Discovered'}
-              </span>
-            )}
-          </div>
+          {badge && (
+            <span className={`card-badge badge-${badge}`}>
+              {badge === 'indexed' ? 'Indexed' : 'Discovered'}
+            </span>
+          )}
         </div>
       </div>
       <p className="card-desc">{project.description}</p>
