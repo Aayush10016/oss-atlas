@@ -12,6 +12,7 @@ interface RawProject {
   license?: string
   stars?: number
   forks?: number
+  healthScore?: number
   topics?: string[] | null
   tags?: string[] | null
   lastUpdated?: string
@@ -37,6 +38,7 @@ function toProject(p: RawProject): Project {
     license: (p.license as Project['license']) ?? 'Other',
     stars: p.stars ?? 0,
     forks: p.forks ?? 0,
+    healthScore: p.healthScore,
     topics: p.topics ?? p.tags ?? [],
     lastUpdated: p.lastUpdated ?? p.updatedAt ?? '',
     category: p.category as Project['category'] | undefined,
@@ -156,6 +158,27 @@ export async function getProjects(
     const all = await fetchAllProjects()
     return paginate(all, page, size)
   }
+}
+
+/** Export must use the complete server result set, never the capped fallback cache. */
+export async function getProjectsForExport(filters: Partial<ProjectFilters> = {}): Promise<Project[]> {
+  const size = 100
+  const params = new URLSearchParams({ page: '0', size: String(size), sortBy: 'createdAt', direction: 'desc' })
+  const hasFilters = !!(filters.search || filters.language || filters.license || filters.topic)
+  if (filters.search) params.set('keyword', filters.search)
+  if (filters.language) params.set('language', filters.language)
+  if (filters.license) params.set('license', filters.license)
+  if (filters.topic) params.set('topic', filters.topic)
+  const endpoint = hasFilters ? '/search' : ''
+  const pageUrl = () => `${API_URLS.CATALOGUE_BASE}/api/projects${endpoint}?${params}`
+  const first = await fetchJson<PagedResponse<RawProject>>(pageUrl())
+  const projects = first.content.map(toProject)
+  for (let page = 1; page < first.totalPages; page++) {
+    params.set('page', String(page))
+    const next = await fetchJson<PagedResponse<RawProject>>(pageUrl())
+    projects.push(...next.content.map(toProject))
+  }
+  return projects
 }
 
 export async function getProjectById(id: string): Promise<Project> {

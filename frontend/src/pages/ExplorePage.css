@@ -74,6 +74,24 @@
   min-width: 0;
 }
 
+.explore-export {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.explore-export select {
+  padding: 0.55rem 0.75rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.explore-export select:disabled { opacity: 0.6; cursor: not-allowed; }
+.explore-export-error { color: var(--error, #c0392b); font-size: 0.875rem; }
+
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
